@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSky | Vuelos nacionales baratos en Perú</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+    body{background:#f2f4f8;color:#222}
+
+    /* HEADER */
+    header{
+      background:#fff;
+      padding:18px 60px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      box-shadow:0 4px 12px rgba(0,0,0,.08);
+      position:sticky;top:0;z-index:1000
+    }
+    header h1{color:#6a1b9a;font-size:32px;font-weight:800}
+    nav a{margin-left:22px;text-decoration:none;color:#444;font-weight:500}
+    nav a:hover{color:#6a1b9a}
+
+    /* HERO */
+    .hero{
+      background:linear-gradient(135deg,rgba(106,27,154,.85),rgba(156,39,176,.85)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee') center/cover no-repeat;
+      color:#fff;
+      padding:90px 60px;
+    }
+    .hero h2{font-size:48px;font-weight:800;margin-bottom:15px}
+    .hero p{font-size:20px;margin-bottom:35px}
+
+    /* BUSCADOR */
+    .search-box{
+      background:#fff;
+      border-radius:18px;
+      padding:30px;
+      box-shadow:0 20px 45px rgba(0,0,0,.2);
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:18px
+    }
+    .search-box input,.search-box select{
+      padding:14px;border-radius:12px;border:1px solid #ccc;width:100%
+    }
+    .search-box button{
+      background:#6a1b9a;color:#fff;border:none;border-radius:14px;
+      font-size:18px;font-weight:600;cursor:pointer
+    }
+
+    section{padding:80px 60px;max-width:1400px;margin:auto}
+    .title{text-align:center;margin-bottom:50px}
+    .title h3{font-size:36px;color:#6a1b9a}
+
+    /* PROMO */
+    .promo{
+      background:linear-gradient(135deg,#6a1b9a,#9c27b0);
+      color:#fff;
+      border-radius:30px;
+      padding:60px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center
+    }
+    .promo h3{font-size:40px;font-weight:800}
+    .promo span{color:#00e676}
+    .promo button{margin-top:25px;padding:16px 30px;border:none;border-radius:30px;font-size:18px;font-weight:700;cursor:pointer;background:#00e676;color:#222}
+
+    /* DESTINOS */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:35px}
+    .card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.15);transition:.3s}
+    .card:hover{transform:translateY(-10px)}
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card div{padding:26px}
+    .card h4{color:#6a1b9a;margin-bottom:10px}
+
+    /* SERVICIOS */
+    .services{background:#fff;border-radius:30px;padding:55px;box-shadow:0 20px 45px rgba(0,0,0,.15)}
+    .services h4{color:#6a1b9a;margin-top:25px}
+
+    /* FOOTER */
+    footer{background:#4a148c;color:#fff;text-align:center;padding:40px;margin-top:80px}
+  html{scroll-behavior:smooth}
+    .card button{margin-top:12px;padding:10px 18px;border:none;border-radius:20px;background:#6a1b9a;color:#fff;font-weight:600;cursor:pointer}
+    .card button:hover{background:#4a148c}
+    .badge{display:inline-block;background:#00e676;color:#222;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:700;margin-bottom:8px}
+    .filters{display:flex;gap:15px;justify-content:center;margin-bottom:35px;flex-wrap:wrap}
+    .filters button{padding:10px 20px;border-radius:25px;border:2px solid #6a1b9a;background:#fff;color:#6a1b9a;font-weight:600;cursor:pointer}
+    .filters button.active,.filters button:hover{background:#6a1b9a;color:#fff}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>AeroSky</h1>
+  <nav>
+    <a href="#rutas">Rutas destacadas</a>
+    <a href="#nacionales">Vuelos nacionales</a>
+    <a href="#internacionales">Vuelos internacionales</a>
+    <a href="#checkin">Check-in</a>
+    <a href="#misviajes">Mis viajes</a>
+    <a href="#planifica">Planifica tu viaje</a>
+  </nav>
+</header>
+
+<section id="inicio" class="hero">
+  <h2>Vuelos nacionales baratos para volar dentro del Perú</h2>
+  <p>Compra hoy, viaja después ✈️</p>
+
+  <div class="search-box">
+    <select><option>Ida y vuelta</option><option>Solo ida</option></select>
+    <select><option>1 Pasajero</option><option>2 Pasajeros</option></select>
+    <input type="text" placeholder="Desde">
+    <input type="text" placeholder="Hacia">
+    <input type="date">
+    <input type="date">
+    <button>Buscar</button>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="promo">
+    <div>
+      <h3>ESTÁ <span>BUENA</span> LA NAVIDAD</h3>
+      <p>Compra en diciembre y viaja después</p>
+      <h2>Vuela por Perú desde <span>US$23 / S/83</span></h2>
+      <button>Ver ofertas</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429" style="width:100%;border-radius:25px">
+  </div>
+</section>
+
+<section id="nacionales">
+  <div class="title"><h3>Las mejores ofertas para volar dentro del Perú</h3></div>
+  <div class="filters">
+    <button class="active" onclick="filtrar('all')">Todos</button>
+    <button onclick="filtrar('costa')">Costa</button>
+    <button onclick="filtrar('sierra')">Sierra</button>
+    <button onclick="filtrar('selva')">Selva</button>
+  </div>
+
+  <h4 style="margin-bottom:20px;color:#6a1b9a">🌊 Costa del Perú</h4>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"><div><h4>Lima → Piura</h4><p>Desde USD 38</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"><div><h4>Lima → Trujillo</h4><p>Desde USD 26</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e"><div><h4>Lima → Tumbes</h4><p>Desde USD 39</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"><div><h4>Lima → Tacna</h4><p>Desde USD 26</p><button>Ver vuelos</button></div></div>
+  </div>
+
+  <h4 style="margin:60px 0 20px;color:#6a1b9a">⛰️ Sierra del Perú</h4>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b"><div><h4>Lima → Cusco</h4><p>Desde USD 31</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1526481280690-9ead54e1e8c8"><div><h4>Lima → Arequipa</h4><p>Desde USD 27</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1548013146-72479768bada"><div><h4>Lima → Juliaca</h4><p>Desde USD 38</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1593697820980-38b2c39f2efc"><div><h4>Lima → Ayacucho</h4><p>Desde USD 21</p><button>Ver vuelos</button></div></div>
+  </div>
+
+  <h4 style="margin:60px 0 20px;color:#6a1b9a">🌿 Selva del Perú</h4>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9"><div><h4>Lima → Tarapoto</h4><p>Desde USD 28</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429"><div><h4>Lima → Iquitos</h4><p>Desde USD 30</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"><div><h4>Lima → Pucallpa</h4><p>Desde USD 23</p><button>Ver vuelos</button></div></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1519817650390-64a93db511aa"><div><h4>Lima → Puerto Maldonado</h4><p>Desde USD 31</p><button>Ver vuelos</button></div></div>
+  </div>
+</section>
+
+<section id="clima" style="padding:80px 60px;background:#fff">
+  <div class="title"><h3>Clima en el Perú</h3></div>
+  <p style="max-width:900px;margin:auto;font-size:18px">El Perú cuenta con una gran diversidad climática. Conoce la mejor época para viajar según cada región.</p>
+
+  <h4 style="margin-top:30px;color:#6a1b9a">¿Cuándo viajar a la costa del Perú?</h4>
+  <ul style="margin-left:20px;font-size:17px">
+    <li>Clima templado todo el año.</li>
+    <li>La costa norte tiene sol la mayor parte del año.</li>
+    <li>La costa central y sur es más fría en invierno.</li>
+  </ul>
+
+  <h4 style="margin-top:25px;color:#6a1b9a">¿Cuándo viajar a la sierra peruana?</h4>
+  <ul style="margin-left:20px;font-size:17px">
+    <li>Mejor época: abril a octubre (días soleados).</li>
+    <li>Temporada de lluvias: noviembre a marzo.</li>
+  </ul>
+
+  <h4 style="margin-top:25px;color:#6a1b9a">¿Cuándo viajar a la selva peruana?</h4>
+  <p style="font-size:17px">Ideal entre abril y octubre, con menos lluvias y mejor acceso a actividades turísticas.</p>
+</section>
+
+<section id="planifica">
+  <div class="title"><h3>Servicios de la Agencia</h3></div>
+  <div class="services">
+    <h4>Servicios principales</h4>
+    <p>Asesoramiento personalizado, reservas integradas, paquetes de viaje, visados y seguros.</p>
+    <h4>Servicios adicionales</h4>
+    <p>Excursiones, asistencia 24/7, viajes de grupo y servicios de lujo.</p>
+    <h4>Recursos</h4>
+    <p>Información actualizada, tarifas preferenciales y material promocional.</p>
+  </div>
+</section>
+
+<section id="internacionales" style="padding:80px 60px"><div class="title"><h3>Vuelos internacionales</h3></div><p style="text-align:center;font-size:18px">Próximamente vuelos a Chile, Argentina, Brasil y Estados Unidos.</p></section>
+
+<section id="checkin" style="padding:80px 60px;background:#fff"><div class="title"><h3>Check-in en línea</h3></div><p style="text-align:center;font-size:18px">Realiza tu check-in 48 horas antes de tu vuelo y ahorra tiempo en el aeropuerto.</p></section>
+
+<section id="misviajes" style="padding:80px 60px"><div class="title"><h3>Mis viajes</h3></div><p style="text-align:center;font-size:18px">Consulta tus reservas, modifica tus vuelos y descarga tus boletos.</p></section>
+
+<footer id="contacto">
+  <p>© 2025 AeroSky | Agencia de Viajes y Aerolíneas</p>
+  <p>Acumula puntos en todos tus vuelos con AeroSky Plus</p>
+  <p>REALIZADO POR : YENNIFER MACHACA JULI</p>
+</footer>
+
+<script>
+  function filtrar(region){
+    document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('[data-region]').forEach(card=>{
+      card.style.display = (region==='all'||card.dataset.region===region)?'block':'none';
+    });
+  }
+</script>
+</body>
+</html>
